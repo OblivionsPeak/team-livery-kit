@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Livery Kit — one design, whole fleet</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">▞</span>
+      <div>
+        <h1>Team Livery Kit</h1>
+        <p class="sub">Define your team's look once — export a consistent base for every car.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="designName" class="name-input" type="text" aria-label="Design name" />
+      <label class="car-select">
+        <span>Export as</span>
+        <select id="carSelect"></select>
+      </label>
+      <button id="btnPng" class="btn primary">Export PNG</button>
+      <button id="btnZip" class="btn">Export all sizes (.zip)</button>
+      <button id="btnJson" class="btn">Save kit (.json)</button>
+      <button id="btnImport" class="btn">Load kit</button>
+      <button id="btnReset" class="btn ghost">Reset</button>
+      <input id="fileImport" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="preview" width="768" height="768" aria-label="Livery preview"></canvas>
+      </div>
+      <p class="note" id="stageNote"></p>
+    </section>
+
+    <aside class="panel">
+      <section class="group">
+        <h2>Palette</h2>
+        <div id="palette" class="palette-grid"></div>
+      </section>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>Motif layers</h2>
+          <div class="add-row">
+            <select id="addLayerType">
+              <option value="stripe">Stripe</option>
+              <option value="split">Split</option>
+              <option value="block">Block</option>
+              <option value="gradient">Gradient</option>
+              <option value="base">Base fill</option>
+            </select>
+            <button id="btnAddLayer" class="btn small">Add</button>
+          </div>
+        </div>
+        <div id="layers" class="layers"></div>
+      </section>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>Number</h2>
+          <label class="switch"><input id="roundelOn" type="checkbox" /> show</label>
+        </div>
+        <div id="roundelPanel" class="stack"></div>
+      </section>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>Sponsors</h2>
+          <button id="btnAddSponsor" class="btn small">Add slot</button>
+        </div>
+        <div id="sponsors" class="stack"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p><strong>Honest scope:</strong> this renders a flat template-space base (Trading Paints ready). It does not map to each car's UV — finish placement per car in
+      <a href="https://oblivionspeak.github.io/clearcoat/" target="_blank" rel="noopener">Clearcoat</a> or the iRacing template. Everything stays in your browser.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
